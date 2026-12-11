@@ -10,3 +10,11 @@ create table clientes (
     email VARCHAR(100) UNIQUE NOT NULL
 );
 
+create table vehiculos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id INT,
+    placa VARCHAR(10) UNIQUE NOT NULL,
+    marca VARCHAR(50),
+    modelo VARCHAR(50),
+    FOREIGN KEY (cliente_id) REFERENCES clientes(id)
+);
