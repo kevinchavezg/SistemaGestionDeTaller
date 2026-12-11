@@ -18,3 +18,9 @@ create table vehiculos (
     modelo VARCHAR(50),
     FOREIGN KEY (cliente_id) REFERENCES clientes(id)
 );
+
+create table proveedores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    contacto VARCHAR(255)
+);
