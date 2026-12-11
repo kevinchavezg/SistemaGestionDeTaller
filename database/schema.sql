@@ -42,3 +42,27 @@ create table repuestos (
     FOREIGN KEY (repuesto_tipo_id) REFERENCES repuesto_tipos(id),
     FOREIGN KEY (proveedor_id) REFERENCES proveedores(id)
 );
+
+create table mantenimiento_tipos (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) UNIQUE NOT NULL
+);
+
+create table servicio_estados (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) UNIQUE NOT NULL
+);
+
+create table servicios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    vehiculo_id INT,
+    mantenimiento_tipo_id INT,
+    fecha_recepcion DATETIME NOT NULL,
+    fecha_entrega DATETIME,
+    descripcion_problema TEXT,
+    costo_mano_obra DECIMAL(10, 2),
+    estado_id INT,
+    FOREIGN KEY (vehiculo_id) REFERENCES vehiculos(id),
+    FOREIGN KEY (mantenimiento_tipo_id) REFERENCES mantenimiento_tipos(id),
+    FOREIGN KEY (estado_id) REFERENCES servicio_estados(id)
+);
