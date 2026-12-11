@@ -76,3 +76,14 @@ create table servicios_repuestos (
     FOREIGN KEY (servicio_id) REFERENCES servicios(id),
     FOREIGN KEY (repuesto_id) REFERENCES repuestos(id)
 );
+
+create table facturas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    servicio_id INT,
+    fecha_emision DATETIME NOT NULL,
+    total_repuestos DECIMAL(10, 2),
+    total_mano_obra DECIMAL(10, 2),
+    impuestos DECIMAL(10, 2),
+    total_final DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (servicio_id) REFERENCES servicios(id)
+);
