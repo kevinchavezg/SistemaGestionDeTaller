@@ -66,3 +66,13 @@ create table servicios (
     FOREIGN KEY (mantenimiento_tipo_id) REFERENCES mantenimiento_tipos(id),
     FOREIGN KEY (estado_id) REFERENCES servicio_estados(id)
 );
+
+create table servicios_repuestos (
+    servicio_id INT,
+    repuesto_id INT,
+    cantidad_usada INT NOT NULL,
+    precio_unitario_venta DECIMAL(10, 2) NOT NULL,
+    PRIMARY KEY (servicio_id, repuesto_id),
+    FOREIGN KEY (servicio_id) REFERENCES servicios(id),
+    FOREIGN KEY (repuesto_id) REFERENCES repuestos(id)
+);
