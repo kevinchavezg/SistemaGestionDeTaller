@@ -23,6 +23,10 @@ public class ServiciosRepuestosControlador {
     public ServiciosRepuestos buscar(int servicioId, int repuestoId) throws SQLException {
         return dao.buscarPorIds(servicioId, repuestoId);
     }
+    
+    public ServiciosRepuestos buscars(int servicioId) throws SQLException {
+        return dao.buscarS(servicioId);
+    }
 
     public boolean crear(int servicioId, int repuestoId, int cantidadUsada, double precioUnitarioVenta) throws SQLException {
         return dao.crear(new ServiciosRepuestos(servicioId, repuestoId, cantidadUsada, precioUnitarioVenta));

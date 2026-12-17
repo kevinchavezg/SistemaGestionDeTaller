@@ -53,6 +53,19 @@ public class ServiciosRepuestosDAO extends OperacionesDAO {
             }
         }
     }
+    
+    public ServiciosRepuestos buscarS(int servicioId) throws SQLException {
+        String sql = "SELECT * FROM servicios_repuestos WHERE servicio_id = ?";
+        try (Connection con = obtenerConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, servicioId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapear(rs);
+                }
+                return null;
+            }
+        }
+    }
 
     public boolean actualizar(ServiciosRepuestos sr) throws SQLException {
         String sql = "UPDATE servicios_repuestos SET cantidad_usada = ?, precio_unitario_venta = ? WHERE servicio_id = ? AND repuesto_id = ?";

@@ -17,14 +17,15 @@ public class Menu {
     public void mostrar() throws SQLException {
         int opcion = 0;
 
-        while (opcion != 6) {
+        while (opcion != 7) {
             System.out.println("\n===== CarMotors SGT =====");
             System.out.println("1. Gestión de Inventarios");
             System.out.println("2. Gestión de Servicios");
             System.out.println("3. Gestión de Clientes");
             System.out.println("4. Gestión de Proveedores");
             System.out.println("5. Gestión de Facturación");
-            System.out.println("6. Salir");
+            System.out.println("6. Exportar Orden de Servicio");
+            System.out.println("7. Salir");
             System.out.print("Opcion: ");
 
             opcion = sc.nextInt();
@@ -47,14 +48,20 @@ public class Menu {
                     MenuProveedores menuProveedor = new MenuProveedores();
                     menuProveedor.mostrar();
                     break;
+                case 5:
+                    MenuFacturas menuFactura = new MenuFacturas();
+                    menuFactura.mostrar();
+                    break;
                 case 6:
+                    ExportarOrden exportarOrden = new ExportarOrden();
+                    exportarOrden.mostrar();
+                    break;
+                case 7:
                     System.out.println("Cerrando SGT...");
                     break;
                     
                 default:
                     System.out.println("Opción Invalida.");
-            
-                
             }
         }
     sc.close();

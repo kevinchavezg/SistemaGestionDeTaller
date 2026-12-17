@@ -15,8 +15,8 @@ public class ConexionDB {
     private static ConexionDB INSTANCIA = new ConexionDB();
     
     private static final String URL = "jdbc:mysql://localhost:3306/sgt";
-    private static final String USER = "root";
-    private static final String PASS = "asdfasdf+++2012";
+    private static final String USER = "campus2023";
+    private static final String PASS = "campus2023";
 
     private Connection conexion;
     
